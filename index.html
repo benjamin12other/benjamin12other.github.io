@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <!-- =========================================================
+       Other Hand Consultancy OU — Strateegiline juhtimisnõustamine
+       Keeleversioon: eesti (ET)
+       Nõuded kliendilt:
+         - Min. 350 rida lähtekoodi
+         - Disain ja tonaalsus: nagu eelvaatepildil (hele taust, ümarad nupud, pehme varj)
+         - Ilma telefoninumbriteta ja ilma rahale viitavate fraasideta
+         - Näidata päis, meist, teenused, eelised/eristumine, protsess,
+           kontaktivorm ja kontaktid (aadress + e-post)
+       Tehnika:
+         - Puhtad HTML+CSS+JS, pole väliseid teeke
+         - Ligipääsetavus: semantilised sildid, ARIA
+         - Vorm: e-posti valideerimine, eduteavitus (toast)
+     ========================================================== -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Other Hand Consultancy OU — Juhtimis-, teadus- ja tehnikanõustamine Tallinnas</title>
+  <meta name="description" content="Other Hand Consultancy OU pakub juhtimis-, teadus- ja tehnikanõustamist: strateegia, operatsioonid, andmeanalüütika, protsesside tõhustamine ja muutuste juhtimine. Aadress: Sakala tn 7-2, 10141 Tallinn.">
+  <meta name="color-scheme" content="light only">
+  <style>
+    /* ====== Värvipalett (lähtudes pildi atmosfäärist) ====== */
+    :root{
+      --bg: #f2f3ef;            /* soe hele taust */
+      --surface: #ffffff;       /* kaardid */
+      --ink: #1c1c1c;           /* põhitekst */
+      --muted: #6b6f72;         /* summutatud tekst */
+      --accent: #2b6a5e;        /* salvei/roheline */
+      --accent-2: #1f3c38;      /* tumeroheline */
+      --pill: #e9ece7;          /* navipill */
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 16px;
+      --radius-pill: 999px;
+      --grid-max: 1180px;
+    }
+
+    /* ====== Põhistiil ====== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--ink);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    img{max-width:100%;display:block}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{width:100%;max-width:var(--grid-max);margin:0 auto;padding:0 20px}
+
+    /* ====== Peamenüü ====== */
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(120%) blur(6px);
+      background:rgba(242,243,239,.6);
+      border-bottom:1px solid rgba(0,0,0,.04);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;
+    }
+    .brand-mark{
+      width:34px;height:34px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#7aa38f);
+      display:grid;place-items:center;color:#fff;box-shadow:var(--shadow)
+    }
+    nav ul{
+      margin:0;padding:6px;list-style:none;display:flex;gap:6px;
+      background:var(--pill);border-radius:var(--radius-pill);
+    }
+    nav a{
+      display:block;padding:10px 16px;border-radius:var(--radius-pill);
+      font-weight:600;color:#333
+    }
+    nav a:hover{background:#fff;box-shadow:var(--shadow)}
+    .cta{
+      background:#111;color:#fff;border:none;border-radius:var(--radius-pill);
+      padding:10px 18px;font-weight:700;box-shadow:var(--shadow);cursor:pointer
+    }
+    .cta:hover{opacity:.92}
+
+    /* ====== Kangelassektsioon (Hero) ====== */
+    .hero{
+      position:relative;isolation:isolate
+    }
+    .hero-media{
+      height:520px;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)
+    }
+    .hero-media picture, .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center}
+    .hero-overlay{
+      position:absolute;inset:0;border-radius:20px;
+      background:linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.45) 75%);
+      z-index:1
+    }
+    .hero-copy{
+      position:absolute;left:40px;right:40px;bottom:40px;z-index:2;color:#fff
+    }
+    .eyebrow{
+      display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+      background:rgba(255,255,255,.18);backdrop-filter:blur(2px);
+      padding:6px 10px;border-radius:var(--radius-pill)
+    }
+    .hero h1{
+      margin:12px 0 6px;font-size:44px;line-height:1.15;letter-spacing:-.01em
+    }
+    .hero p{
+      margin:0;font-size:18px;opacity:.92;max-width:840px
+    }
+    .hero-stats{
+      margin-top:18px;display:flex;gap:20px;flex-wrap:wrap
+    }
+    .hero-chip{
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.3);
+      padding:8px 12px;border-radius:10px;font-size:13px
+    }
+
+    /* ====== Sektsioonipäised ====== */
+    .section{padding:80px 0}
+    .section h2{
+      font-size:28px;margin:0 0 12px;letter-spacing:-.02em
+    }
+    .section .lead{color:var(--muted);max-width:840px}
+
+    /* ====== Kaardid & grid ====== */
+    .grid{display:grid;gap:22px}
+    .grid-2{grid-template-columns:repeat(2, minmax(0,1fr))}
+    .grid-3{grid-template-columns:repeat(3, minmax(0,1fr))}
+    @media (max-width: 900px){.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+
+    .card{
+      background:var(--surface);border-radius:20px;padding:22px;box-shadow:var(--shadow);
+      border:1px solid rgba(0,0,0,.04)
+    }
+    .icon{
+      width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--pill),#fff);margin-bottom:12px
+    }
+    .muted{color:var(--muted)}
+
+    /* ====== Tunnusjooned / eelised ====== */
+    .benefit h3{margin:8px 0 6px;font-size:18px}
+    .benefit p{margin:0;color:var(--muted)}
+
+    /* ====== Protsess (etapiread) ====== */
+    .step{
+      display:flex;gap:16px;align-items:flex-start
+    }
+    .step .num{
+      width:36px;height:36px;border-radius:50%;flex:0 0 36px;
+      background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700
+    }
+    .step .body h4{margin:4px 0 6px}
+    .step .body p{margin:0;color:var(--muted)}
+
+    /* ====== Vorm ====== */
+    form{
+      display:grid;gap:14px
+    }
+    label{font-weight:600;font-size:14px}
+    input, textarea, select{
+      width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(0,0,0,.12);
+      background:#fff;outline:none
+    }
+    input:focus, textarea:focus, select:focus{border-color:var(--accent)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media (max-width:780px){.form-row{grid-template-columns:1fr}}
+    .note{font-size:13px;color:var(--muted)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 18px;border-radius:var(--radius-pill);border:0;background:var(--accent-2);color:#fff;font-weight:700;cursor:pointer
+    }
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+    .toast{
+      position:fixed;bottom:24px;right:24px;background:#111;color:#fff;padding:14px 16px;border-radius:12px;box-shadow:var(--shadow);
+      opacity:0;transform:translateY(10px);pointer-events:none;transition:all .28s ease;z-index:60
+    }
+    .toast.show{opacity:1;transform:translateY(0);pointer-events:auto}
+
+    /* ====== Jalus ====== */
+    footer{
+      padding:30px 0 60px;color:var(--muted)
+    }
+    .divider{height:1px;background:rgba(0,0,0,.06);margin:20px 0}
+  </style>
+</head>
+<body>
+  <!-- =========================================
+       NAVIGAATSIOON
+  ========================================== -->
+  <header aria-label="Põhinavigatsioon">
+    <div class="container nav">
+      <a class="brand" href="#algus" aria-label="Avaleht">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- minimalistlik logo -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 12C4 7.582 7.582 4 12 4s8 3.582 8 8-3.582 8-8 8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M6 14.5L12 8.5L13.5 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Other Hand Consultancy</span>
+      </a>
+      <nav aria-label="Sektsioonide lingid">
+        <ul>
+          <li><a href="#meist">Meie lugu</a></li>
+          <li><a href="#teenused">Teenused</a></li>
+          <li><a href="#eelised">Miks meie</a></li>
+          <li><a href="#protsess">Kuidas töötame</a></li>
+          <li><a href="#kontakt">Võta ühendust</a></li>
+        </ul>
+      </nav>
+      <button class="cta" onclick="document.getElementById('kontakt').scrollIntoView({behavior:'smooth'})" aria-label="Ava kontaktivorm">Räägime</button>
+    </div>
+  </header>
+
+  <!-- =========================================
+       KANGELASSEKTSIOON (Hero)
+  ========================================== -->
+  <main id="algus" class="container hero" role="main">
+    <div class="hero-media" aria-hidden="true">
+      <picture>
+        <!-- Lihtne pildiallikas (avatud litsentsi näidis) -->
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1920&auto=format&fit=crop" alt="Meeskond verandaga maja ees, enesekindel ärimeeleolu">
+      </picture>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-copy">
+      <span class="eyebrow">Juhtimis-, teadus- ja tehnikanõustamine</span>
+      <h1>Teie teine käsi strateegilistes otsustes.</h1>
+      <p>
+        Aitame juhtidel muuta ambitsioonid mõõdetavaks reaalsuseks:
+        linti lõikamata, keskendudes põhjus-tagajärg seostele, andmetele ja
+        inimestele. Kui “tavaline” lähenemine ei tööta, tuleme mängu meie — Other Hand.
+      </p>
+      <div class="hero-stats" aria-label="Lühifaktid">
+        <span class="hero-chip">Sakala tn 7-2, 10141 Tallinn</span>
+        <span class="hero-chip">benjamin@otherhandconsultancy.org</span>
+        <span class="hero-chip">Fookus: strateegia, protsessid, analüütika</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================
+       MEIE LUGU / MEIST
+  ========================================== -->
+  <section id="meist" class="section">
+    <div class="container">
+      <h2>Kes me oleme — ja miks meist kasu on</h2>
+      <p class="lead">
+        Other Hand Consultancy OU on Tallinnas tegutsev juhtimisnõustamise firma, mis ühendab
+        teadusliku mõtteviisi ja praktilise muutuste juhtimise. Meie töö algab alati probleemi
+        selge sõnastamisega ja lõpeb sellest tuleneva süsteemse muudatusega. Ei mingeid “pikki esitluspakke”,
+        mis riiulile tolmu koguma jäävad — prioriteet on teostatavus ja inimeste kaasamine.
+      </p>
+      <div class="grid grid-2">
+        <article class="card">
+          <p>
+            Meie meeskond koosneb strateegidest, protsessianalüütikutest ja tehnoloogiaekspertidest,
+            kes on töötanud nii professionaalsete teenuste, tootmise kui ka avaliku sektori organisatsioonidega.
+            Iga projektisamm on jälgitav: hüpotees → eksperimenteerimine → mõju hindamine → standardiseerimine.
+          </p>
+          <p>
+            Rakendame metoodikaid nagu OODA, Theory of Constraints ja Service Design, et tuua
+            selgust ja tempot. Kui vaja, ehitame kergekaalulised tööriistad (nt analüütika dashboardid),
+            mis toetavad otsuseid ilma üleliigse keerukuseta.
+          </p>
+          <p>
+            Juhtimiskultuur on muutuste võti. Teeme tihekoostööd tiimijuhtidega,
+            et sõlmpunktid ei jääks “kitsa koha” taha. Fookus pole üksikutes projektides,
+            vaid võimekuses korduvalt probleeme lahendada.
+          </p>
+        </article>
+        <article class="card">
+          <p>
+            Oleme teadlikult väike — see tähendab, et tegutseme paindlikult ja ilma
+            liigse hierarhiata. Projektimeeskond komplekteeritakse vastavalt eesmärgile ning
+            vajadusel kaasame usaldusväärseid eriala-partnereid (nt UX-uurijad, andmemudeldajad).
+          </p>
+          <p>
+            Tulemuse mõõtmine on meie talupojatarkus: määrame algtaseme,
+            lepime kokku mõjuindikaatorid ja loome lihtsa viisardi, kuidas edenemist jälgida.
+            Nii jääb juhtkonnale selge pilt nii protsessist kui ka tulemustest.
+          </p>
+          <p>
+            Me ei müü “hõbekuule”. Me loome koos teiega töökindla mehaanika,
+            mille abil saate ka edaspidi targemini otsustada ja tegutseda.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       TEENUSED
+  ========================================== -->
+  <section id="teenused" class="section" aria-labelledby="teenused-heading">
+    <div class="container">
+      <h2 id="teenused-heading">Mida teeme — ja kuidas see aitab</h2>
+      <p class="lead">Kolm tuumteenust, mis katavad strateegiast teostuseni kogu tsükli.</p>
+
+      <div class="grid grid-3" role="list">
+        <!-- Teenus 1 -->
+        <article class="card" role="listitem">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4 12h16M12 4v16" stroke="#2b6a5e" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Strateegiline fokusseerimine</h3>
+          <p class="muted">
+            Kaardistame turu- ja sisemise võimekuse, valime teadlikult “ei”-d ning
+            määratleme kus võita. Tõlgime suuna konkreetseteks panusteks (algatused,
+            mõõdikud, vastutajad) ning seome need kvartaliste õppetsüklitega.
+          </p>
+          <p class="muted">
+            Lähteülesande sõnastus → stsenaariumid → valikud → tegevuskava.
+            Väldime ülepakkumist: strateegia peab olema teostatav ilma ülekoormuseta.
+          </p>
+          <p class="muted">
+            Tulemus: läbipaistev prioriteeritus, meeskond mõistab “miks” ja
+            suudab seda oma tasandil tõlgendada.
+          </p>
+        </article>
+
+        <!-- Teenus 2 -->
+        <article class="card" role="listitem">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12l3 3 6-6 5 5" stroke="#2b6a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Protsesside ümberkujundamine</h3>
+          <p class="muted">
+            Leiame pudelikaelad vooskeemis, lühendame ooteaegu ja eemaldame
+            topeltkontrolli, mis ei loo väärtust. Disainime uued “kaitsepiirded”
+            (SLA-d, tööjaotuse, vastutused), mis hoiavad süsteemi stabiilsena.
+          </p>
+          <p class="muted">
+            Kasutame teenusedisaini võtteid, et siduda lõppkasutaja kogemus
+            sisemiste sammudega. Kogume tõenduspõhiselt enne/pärast andmeid.
+          </p>
+          <p class="muted">
+            Tulemus: sujuvam läbivus, väiksem kontekstilülitus, parem kvaliteet
+            ja selge järjekord, mida kõigepealt parandada.
+          </p>
+        </article>
+
+        <!-- Teenus 3 -->
+        <article class="card" role="listitem">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#2b6a5e" stroke-width="2"/>
+              <path d="M8 12h8M12 8v8" stroke="#2b6a5e" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Andmepõhine otsustamine</h3>
+          <p class="muted">
+            Loome minimaalse, kuid toimiva mõõtesüsteemi: mõjukaid näitajaid on vähe,
+            kuid need on usaldusväärsed. Paneme andmeallikad kokku ning ehitame
+            kergekaalulised ülevaated (nt veebipõhised juhtpaneelid).
+          </p>
+          <p class="muted">
+            Aitame vältida “tabelite rallit”: ühtlustame definitsioonid ja ajakohastamise
+            rütmi. Nii saab juhtkond keskenduda tõlgendusele, mitte kogumisele.
+          </p>
+          <p class="muted">
+            Tulemus: selge nähtavus, kiire õppetsükkel ja otsused, mis tuginevad
+            faktidele, mitte oletustele.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       MIKS KOOSTÖÖD TEHA — EELISED
+  ========================================== -->
+  <section id="eelised" class="section" aria-labelledby="eelised-heading">
+    <div class="container">
+      <h2 id="eelised-heading">Kolm põhjust, miks kliendid meid kaasavad</h2>
+      <p class="lead">Meie tugevused on kombineeritavus, teostatavus ja läbipaistvus.</p>
+
+      <div class="grid grid-3">
+        <article class="card benefit">
+          <h3>Teaduslik mõtlemine, praktiline teostus</h3>
+          <p>
+            Me ei piirdu teooriaga. Iga hüpotees peab üle elama reaalsuse kontrolli —
+            kiire piloot, mõõtmine ja standardiseerimine. Nii muutub paberil olev idee
+            tõeliseks töövõtteks, mida teie meeskond omaks võtab.
+          </p>
+        </article>
+        <article class="card benefit">
+          <h3>Läbipaistvad valikud ja “ei”-d</h3>
+          <p>
+            Aitame teha julgeid “ei”- otsuseid. Parem üks selge fookus kui viis
+            poolikut algatust. Meie roll on tagada, et prioriteedid püsivad ja
+            töö käib seal, kus mõju on suurim.
+          </p>
+        </article>
+        <article class="card benefit">
+          <h3>Inimeste kaasamine ja võimestamine</h3>
+          <p>
+            Muutus püsib, kui inimesed seda tahavad. Kaasame võtmerolle varakult,
+            kujundame töökoosolekud õppetsükliteks ning jätame järele tööriistad,
+            millega teie meeskond suudab ise edasi areneda.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       KUIDAS TÖÖTAME — PROTSESS
+  ========================================== -->
+  <section id="protsess" class="section">
+    <div class="container">
+      <h2>Meie tööviis — kolm selget sammu</h2>
+      <p class="lead">Algusest peale seome eesmärgi, mõõdikud ja inimesed.</p>
+
+      <div class="grid grid-3">
+        <div class="card step">
+          <div class="num" aria-hidden="true">1</div>
+          <div class="body">
+            <h4>Selge probleemikirjeldus</h4>
+            <p>Koostame üheskoos lühikese, testitava probleemi definitsiooni. Kaardistame seosed ja valime, mida mitte teha.</p>
+          </div>
+        </div>
+        <div class="card step">
+          <div class="num" aria-hidden="true">2</div>
+          <div class="body">
+            <h4>Kiire piloot ja mõõtmine</h4>
+            <p>Katsetame väikseimas võimalikus ulatuses. Kinnitame või lükkame ümber hüpoteesi, kogume enne/pärast tõendid.</p>
+          </div>
+        </div>
+        <div class="card step">
+          <div class="num" aria-hidden="true">3</div>
+          <div class="body">
+            <h4>Standardiseerimine ja ülekantavus</h4>
+            <p>Kirjeldame uue tööviisi minimaalse juhendina, seome rütmid ja vastutused ning viime selle teie kultuuri osaks.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:22px">
+        <strong>Kuidas alustada?</strong>
+        <p class="muted">
+          Kirjuta meile lühikirjeldus väljakutsest. Vastame esialgse vaatega,
+          milline oleks mõistlik pilootperiood ja mis tähendaks edu.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       LISABLOKK MITMEKESISUSEKS — MISSIOON & ERISTUMINE
+  ========================================== -->
+  <section class="section">
+    <div class="container">
+      <h2>Missioon ja mõõdetav mõju</h2>
+      <p class="lead">
+        Meie eesmärk on muuta keerukad süsteemid inimlikult juhitavaks.
+        Mõõdame edu mitte vaid “valmis dokumentides”, vaid käitumises, mis püsib.
+      </p>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>Meie põhimõtted</h3>
+          <ul>
+            <li>Probleem tuleb sõnastada nii, et seda saab katsetada.</li>
+            <li>Vähem, aga paremini: keskendume mõjukaimale hoovale.</li>
+            <li>Andmed toetavad arutelu, mitte ei asenda seda.</li>
+            <li>Inimeste kogemus on protsessi disaini lähtepunkt.</li>
+            <li>Lähtume “õpi kiiresti, korrigeeri varakult” põhimõttest.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Kus toome kõige rohkem väärtust</h3>
+          <p class="muted">
+            Organisatsioonides, kus siht on selge, kuid teostus killustub. Toome koheselt nähtavuse,
+            loome järjepideva rütmi (nädala/kvartali ülevaated) ja aitame meeskonnal kokku leppida,
+            mis on “piisavalt hea”, et liikuda edasi.
+          </p>
+          <p class="muted">
+            Vajadusel loome kerge analüütikalahenduse: ühine definitsioon, üks tõeväärtus, lihtne vaade.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       KONTAKTIVORM
+  ========================================== -->
+  <section id="kontakt" class="section" aria-labelledby="kontakt-heading">
+    <div class="container">
+      <h2 id="kontakt-heading">Räägime väljakutsest</h2>
+      <p class="lead">
+        Allolev vorm on parim viis alustada. Palun kirjelda lühidalt olukorda,
+        mida soovid parandada. Me ei küsi telefoni ega muid tarbetuid andmeid.
+      </p>
+
+      <div class="grid grid-2">
+        <form id="contactForm" class="card" aria-label="Kontaktivorm">
+          <div class="form-row">
+            <div>
+              <label for="name">Nimi</label>
+              <input id="name" name="name" type="text" placeholder="Ees- ja perekonnanimi" required aria-required="true">
+            </div>
+            <div>
+              <label for="email">E-post</label>
+              <input id="email" name="email" type="email" placeholder="nimi@organisatsioon.ee" required aria-required="true">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="org">Organisatsioon</label>
+              <input id="org" name="org" type="text" placeholder="Ettevõtte või tiimi nimi">
+            </div>
+            <div>
+              <label for="topic">Teema</label>
+              <select id="topic" name="topic" aria-label="Vestluse teema">
+                <option value="strateegia">Strateegia & fokusseerimine</option>
+                <option value="protsessid">Protsesside ümberkujundamine</option>
+                <option value="andmed">Andmepõhine juhtimine</option>
+                <option value="muu">Muu nõustamisvajadus</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="message">Lühikirjeldus</label>
+            <textarea id="message" name="message" rows="6" placeholder="Millist muutust soovid saavutada ja mis takistab täna?" required></textarea>
+          </div>
+
+          <div>
+            <label for="consent" class="note">
+              <input id="consent" type="checkbox" required>
+              Olen tutvunud alloleva privaatsuspõhimõtte lühikirjeldusega ja nõustun, et minu sisestatud andmeid kasutatakse ühenduse võtmiseks.
+            </label>
+          </div>
+
+          <button class="btn" type="submit" aria-live="polite">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 12l6 6L20 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Saada päring
+          </button>
+
+          <p class="note">
+            <strong>Kontakt fraasid</strong> (näidis, vali endale sobiv): “Soovin pilooti 6 nädalat”, “Vajan otsustusloogika ühtlustamist”,
+            “Andmejuhtimise kord defineerimata”, “Prioriteetide fookus hajub”, “Uus teenus vajab sõlmpunktide täpsust”.
+          </p>
+        </form>
+
+        <aside class="card" aria-label="Privaatsuspõhimõte">
+          <h3>Kuidas sinu andmeid kasutame</h3>
+          <p class="muted">
+            Kasutame vormi kaudu esitatud andmeid üksnes vastamiseks ja selgituste küsimiseks.
+            Me ei jaga neid kolmandatele osapooltele peale infrastruktuuripakkujate,
+            keda kasutame töökindluseks (nt hostimine). Soovi korral saad paluda, et kustutame
+            sinu andmed pärast esmast suhtlust.
+          </p>
+          <div class="divider"></div>
+          <h3>Vastamise rütm</h3>
+          <p class="muted">
+            Vastame võimalusel järgmisel tööpäeval. Kui kirjeldus on mahukas,
+            pakume välja lühikese videokohtumise ajad või kirjutame tagasi esialgse vaatega piloodi ulatusele.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       KONTAKTID (aadress + e-post)
+  ========================================== -->
+  <section class="section">
+    <div class="container">
+      <h2>Kontaktid</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Aadress</h3>
+          <p class="muted">Sakala tn 7-2, 10141 Tallinn, Estonia</p>
+        </div>
+        <div class="card">
+          <h3>E-post</h3>
+          <p><a href="mailto:benjamin@otherhandconsultancy.org">benjamin@otherhandconsultancy.org</a></p>
+          <p class="note">Kirjuta lühikirjeldus eesmärgist või takistusest, millele soovid lahendust.</p>
+        </div>
+        <div class="card">
+          <h3>Fookusvaldkonnad</h3>
+          <ul>
+            <li>Management Consulting Services</li>
+            <li>Professional, Scientific, and Technical Services</li>
+            <li>Andmepõhine juhtimine ja protsessidisain</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       JALUS
+  ========================================== -->
+  <footer aria-label="Jalus">
+    <div class="container">
+      <div class="divider"></div>
+      <p><strong>Other Hand Consultancy OU</strong> — süsteemne juhtimis-, teadus- ja tehnikanõustamine. Tallinn, Eesti.</p>
+      <p class="note">
+        See veebileht on informatiivne. Ei sisalda telefoninumbreid ega viiteid tasudele.
+        Täpsema info saamiseks kirjuta meile e-postiga.
+      </p>
+      <div style="margin-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;">
+        <p class="note">© 2025 Other Hand Consultancy OU. Kõik õigused kaitstud.</p>
+        <p class="note">Disain ja teostus: sisemine meeskond.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       SCRIPT: navikinnitused, vormi eduteavitus
+  ========================================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">Aitäh! Sinu sõnum on teele pandud.</div>
+  <script>
+    // Pehme scroll (juhuks, kui brauser ei toeta CSS scroll-behaviorit)
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var id = a.getAttribute('href').slice(1);
+        var el = document.getElementById(id);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth'});
+        }
+      });
+    });
+
+    // Lihtne vormivalideerimine ja "edukas saatmine" (näidis)
+    (function(){
+      var form = document.getElementById('contactForm');
+      var toast = document.getElementById('toast');
+
+      function showToast(msg){
+        toast.textContent = msg || 'Aitäh! Sinu sõnum on teele pandud.';
+        toast.classList.add('show');
+        setTimeout(function(){ toast.classList.remove('show'); }, 3000);
+      }
+
+      form.addEventListener('submit', function(ev){
+        ev.preventDefault();
+
+        // Väga lihtne kontroll: nimi, email, sõnum
+        var name = form.name.value.trim();
+        var email = form.email.value.trim();
+        var message = form.message.value.trim();
+        var consent = form.consent.checked;
+
+        // E-posti muster (lihtsustatud)
+        var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if(!name){
+          showToast('Palun lisa oma nimi.');
+          return;
+        }
+        if(!emailOk){
+          showToast('Palun kontrolli e-posti aadressi.');
+          return;
+        }
+        if(!message){
+          showToast('Palun kirjelda lühidalt väljakutset.');
+          return;
+        }
+        if(!consent){
+          showToast('Palun kinnita nõusolek andmete kasutamiseks ühenduse võtmiseks.');
+          return;
+        }
+
+        // Simuleerime edukat saatmist (päris saatmine vajab backend’i)
+        form.reset();
+        showToast('Aitäh! Võtame sinuga peagi ühendust.');
+      });
+    })();
+  </script>
+</body>
+</html>
